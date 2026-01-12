@@ -1,0 +1,47 @@
+# Koha Release Sync Configuration
+# Copy this file to config.toml and fill in your values
+
+[todoist]
+# Your Todoist API token (get it from Settings > Integrations > Developer)
+# Can also be set via TODOIST_API_KEY environment variable
+api_key = ""
+
+# Project ID to add tasks to (find in Todoist project URL or via API)
+project_id = ""
+
+# Default priority (1=low, 2=medium, 3=high, 4=urgent)
+priority = 4
+
+# Due date string (natural language, e.g., "next Monday", "tomorrow", "in 3 days")
+due_string = "next Monday"
+
+# Language for parsing due_string
+due_lang = "en"
+
+[git]
+# Path to your local Koha repository clone
+koha_clone_path = "/path/to/kohaclone"
+
+# Remote name (auto-fetched before sync)
+# remote = "origin"
+
+# Branch to sync commits from (uses remote tracking branch, no checkout needed)
+# branch = "main"
+
+# Path to checkpoint file (stores last synced commit)
+# Default: .last_sync_commit in same directory as config file
+# checkpoint_file = ".last_sync_commit"
+
+[links]
+# URL template for Bugzilla links ({bug_id} will be replaced)
+bugzilla_url = "https://bugs.koha-community.org/bugzilla3/show_bug.cgi?id={bug_id}"
+
+# URL template for commit links ({commit_id} will be replaced)
+commit_url = "https://gitlab.com/openfifth/Koha/commit/{commit_id}"
+
+[sync]
+# Delay between API calls in seconds (rate limiting)
+delay_seconds = 1.0
+
+# Dry run mode - if true, don't actually create tasks
+dry_run = false
